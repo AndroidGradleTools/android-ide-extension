@@ -19,6 +19,7 @@ Debugging, devices and Compose previews without leaving VS Code.
 - **Kotlin tip.** Projects with Kotlin files and no Kotlin extension get a one-line tip that installs Kotlin by JetBrains. Dismiss it once and it stays away.
 - **AI skills copy reliably at startup.** Two panel refreshes could copy the bundled skills over each other and leave a skill incomplete.
 - **Agent Context Bundle no longer freezes.** Redacting secrets took minutes on a very long unbroken string in a captured screen or log, and blocked VS Code while it ran.
+- **License notices.** The package now includes the licenses of the open-source libraries it bundles.
 - **What's New.** A new What's New page covers this release.
 - **Release metadata.** Bumped the package, lockfile, feature catalog, and README release notes to 1.5.0.
 
