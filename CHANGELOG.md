@@ -4,6 +4,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Newest first.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-29
+
+Know right after Run whether shared Kotlin code still builds for iOS.
+
+- **iOS check for Kotlin Multiplatform.** In projects with iOS targets, a successful Run or Build also compiles the shared Kotlin code for iOS in the background, and one line under the Run button says whether both platforms still build. It needs no Simulator, never delays Run, and gives way when you run something else. The Kotlin/Native compiler, about 1.6 GB on disk, is downloaded only when you choose **Check**. Turn it off in the ⋮ menu or with `android-ide-extension.checkIosAfterBuild`.
+- **AI agents: Kotlin Multiplatform modules are really checked.** `android_check` skipped modules that use the Android plugin for Kotlin Multiplatform libraries and compiled the active module instead, so broken shared code could come back as `ok`. It now compiles them, for iOS too, and returns a result per platform. When something in scope could not be compiled, the status is `incomplete` with the reason. That also covers other projects: a changed source file that belongs to no known module, and a run where `--dry-run` or `--quiet` in `gradleExtraArgs` leaves no trace of the compile.
+- **Build Variants.** Kotlin Multiplatform compilations and Compose resource tasks, such as `AndroidMain` and `IosArm64MainResources`, are no longer listed as variants. **Build** on a Kotlin Multiplatform library module now runs `assembleAndroidMain` by itself; before, it failed until you picked one of those entries.
+- **Module picker.** Repository filters in the settings file, such as `includeGroupAndSubgroups("androidx")`, no longer show up as modules.
+- **What's New.** The What's New page covers this release and keeps the features of 1.5.
+- **Release metadata.** Bumped the package, lockfile, feature catalog, and README release notes to 1.6.0.
+
 ## [1.5.0] - 2026-12-29
 
 Debugging, devices and Compose previews without leaving VS Code.

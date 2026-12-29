@@ -39,6 +39,12 @@ If setup fails, run **Android: Run Diagnostics** from the Command Palette to che
 
 Open the arrow beside **Run** and choose **Debug**. The extension builds and installs the app, starts it waiting for the debugger, and attaches, so breakpoints in `onCreate` are hit. To debug an app that is already running, choose **Attach Debugger to Process…**. The included JDWP debugger supports Kotlin and Java source breakpoints, stepping, and variables without a separate debugger extension. It does not debug native C/C++ code.
 
+## Kotlin Multiplatform: know when shared code breaks iOS
+
+In a Kotlin Multiplatform project with iOS targets, a successful **Run** or **Build** also compiles the shared Kotlin code for iOS in the background. One line under the Run button tells you whether both platforms still build, and **Show** opens the first error. It needs no Simulator, starts after your app has launched, and gives way when you run something else.
+
+The first iOS compile, and the first one after a Kotlin update, downloads the Kotlin/Native compiler, about 1.6 GB on disk, so it waits until you choose **Check**. Turn the check off in the panel's ⋮ menu or with `android-ide-extension.checkIosAfterBuild`. The extension does not run iOS apps or compile Swift code. On Windows and Linux, Gradle skips iOS targets that use C interop or CocoaPods, and the line says so.
+
 ## See and control the device
 
 **Android: Open Device Screen** shows the selected phone or emulator in an editor tab. Click, drag, scroll, type, and paste into it, or use the side buttons for power, volume, rotate, Back, Home, and Recent apps. It uses the [scrcpy](https://github.com/Genymobile/scrcpy) server, included under the Apache-2.0 license, and leaves nothing installed on the device.
@@ -64,7 +70,7 @@ The AI Toolchain page checks for the [Google Android CLI](https://developer.andr
 **Agent MCP server (off by default).** Run **Android: Connect AI Agent (MCP)…** to start a local server on `127.0.0.1` and copy ready-to-paste configuration for Claude Code, Codex, or Cursor; VS Code discovers it automatically when its MCP API is available. Coding agents then work on the same Gradle root, module, variant, and device you selected in the panel:
 
 - `android_state` reports that selection and the last build result.
-- `android_check` compiles only the modules with changed files and returns errors as `file:line:column` entries instead of the full Gradle log.
+- `android_check` compiles only the modules with changed files and returns errors as `file:line:column` entries instead of the full Gradle log. Kotlin Multiplatform modules are compiled for Android and iOS, with a result for each.
 - `android_run` builds, installs, and launches on the selected device, and `android_preview` renders a Compose preview there. Both need `android-ide-extension.agentMcpAllowDeviceActions`.
 - `android_logcat` returns the app's logs since its last launch, crashes first.
 
@@ -110,6 +116,12 @@ For reproducible problems, [open a GitHub issue](https://github.com/AndroidGradl
 
 ## Release notes
 
+### 1.6.0 - 2026-12-29
+
+- In Kotlin Multiplatform projects with iOS targets, one line under **Run** tells you whether the shared code still builds for iOS, and **Show** opens the first error.
+- `android_check` compiles Kotlin Multiplatform modules for Android and iOS, and says `incomplete` instead of `ok` when it could not compile everything that changed.
+- Fixed **Build** on Kotlin Multiplatform library modules, entries in Build Variants that are not variants, and repository filters in the module picker.
+
 ### 1.5.0 - 2026-12-29
 
 - **Debug** from the arrow beside Run builds, installs and starts the app with the debugger attached, so breakpoints in `onCreate` are hit.
@@ -117,9 +129,5 @@ For reproducible problems, [open a GitHub issue](https://github.com/AndroidGradl
 - **Show preview** opens every Compose preview of a file in a grid, light and dark, without a device.
 - Pair a phone by scanning a QR code, or create a virtual device from the device picker.
 - Fixed an empty Call Stack and Variables when the app stops early, and a freeze in the Agent Context Bundle.
-
-### 1.4.1 - 2026-12-29
-
-- The extension is now listed as **Android Gradle Tools**. Only the name changed: your settings, commands and saved data stay as they are.
 
 [Full changelog](CHANGELOG.md)
