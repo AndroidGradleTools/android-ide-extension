@@ -1,6 +1,6 @@
 # Android Gradle Tools for VS Code
 
-**Build, run, and debug Android apps in VS Code — no Android Studio required.** Open an existing Android Gradle project, choose a module, variant, and device, then press **Run**. The extension builds with your project's Gradle Wrapper, installs through ADB, and launches the app. Filter Logcat, jump from stack traces to source, and attach the built-in JDWP debugger to a debuggable Kotlin or Java app.
+**Build, run, and debug Android apps in VS Code. No Android Studio required.** Open an existing Android Gradle project, choose a module, variant, and device, then press **Run**. The extension builds with your project's Gradle Wrapper, installs through ADB, and launches the app. Or press **Debug** to start it with the built-in JDWP debugger attached. Filter Logcat, jump from stack traces to source, see and control the device in a tab beside your code, and render Compose previews without a device.
 
 Works with both `build.gradle` and `build.gradle.kts`. This extension does not provide Kotlin editing; install a Kotlin language extension for highlighting and completion. Android Gradle Tools is an independent, open-source project under the [MIT license](LICENSE).
 
@@ -24,6 +24,7 @@ If setup fails, run **Android: Run Diagnostics** from the Command Palette to che
 
 - Build, sync, run, stop, and clean from the Android panel. Select Gradle-discovered variants, including product flavors, and the right root in a multi-root workspace.
 - Run on a connected device or emulator. If the selected AVD is stopped, the extension can boot it while Gradle builds the app.
+- No device yet? Create a virtual device from the device picker, or pair a phone by scanning a QR code.
 - See the build result, duration, APK path, and extracted failure reasons; open the full Gradle output for details. Use **Android: Stop Gradle Task** to cancel a running task.
 - Browse cached APK builds, reinstall an earlier APK, or reveal its file for manual comparison or sharing.
 - Set up release signing with a keystore picker or generator. Review a proposed Gradle file change before applying it. The extension passes the saved keystore values to its Gradle process for every storage method; terminal and CI builds need their own credentials.
@@ -32,11 +33,23 @@ If setup fails, run **Android: Run Diagnostics** from the Command Palette to che
 
 - Open **Android: Logcat** even without a Gradle project. Filter by package, level, tag, text, regular expression, crashes, or stack traces; save filters and export the filtered logs.
 - Exclude noisy tags with a `-` prefix, such as `-OkHttp`, and jump from a stack-trace frame such as `MainActivity.kt:42` to its source line.
-- Pair a device with wireless ADB or connect through a configured remote ADB relay when USB is inconvenient.
+- Pair a phone over Wi-Fi with a QR code or a pairing code, or connect through a configured remote ADB relay when USB is inconvenient.
 
 ## Debug Kotlin and Java apps
 
-Build and deploy a debuggable app, then run **Android: Attach Debugger to Process**. The included JDWP debugger supports Kotlin and Java source breakpoints, stepping, and variables without a separate debugger extension. It attaches to a running process; it does not launch under the debugger or debug native C/C++ code.
+Open the arrow beside **Run** and choose **Debug**. The extension builds and installs the app, starts it waiting for the debugger, and attaches, so breakpoints in `onCreate` are hit. To debug an app that is already running, choose **Attach Debugger to Process…**. The included JDWP debugger supports Kotlin and Java source breakpoints, stepping, and variables without a separate debugger extension. It does not debug native C/C++ code.
+
+## See and control the device
+
+**Android: Open Device Screen** shows the selected phone or emulator in an editor tab. Click, drag, scroll, type, and paste into it, or use the side buttons for power, volume, rotate, Back, Home, and Recent apps. It uses the [scrcpy](https://github.com/Genymobile/scrcpy) server, included under the Apache-2.0 license, and leaves nothing installed on the device.
+
+Under the device in the Android panel you can also take a screenshot, record the screen, open a deep link, force stop the app, clear its data, or uninstall it. Screenshots and recordings go to `screenshots` in the project; change that with `android-ide-extension.captureFolder`.
+
+## Compose Preview without a device
+
+Click **Show preview** above a `@Preview` function to open every preview of that file in a grid beside the code, light and dark next to each other. Library modules and multipreview annotations work, and saving a Kotlin file renders again. Click a preview to go to its code.
+
+This needs Google's free [Android CLI](https://developer.android.com/tools/agents/android-cli); the extension offers to set it up the first time. No device or Android Studio is needed. Rendering builds the module with Gradle, so the first preview takes longer than the next ones.
 
 ## Compose Preview on a device
 
@@ -73,15 +86,15 @@ Open the Command Palette and type **Android:** for extension commands. Most setu
 
 ### Can I build a Kotlin Android app in VS Code?
 
-Yes. Open an existing Android Gradle project, including one using `build.gradle.kts`. The extension runs its Gradle Wrapper, installs the app through ADB, shows Logcat, and can attach to a debuggable process. Install a separate Kotlin language extension for editing features.
+Yes. Open an existing Android Gradle project, including one using `build.gradle.kts`. The extension runs its Gradle Wrapper, installs the app through ADB, shows Logcat, and can start the app under the debugger. Install a separate Kotlin language extension for editing features.
 
 ### Do I need Android Studio?
 
-No. For this build, install, run, Logcat, and debug workflow, you need a JDK supported by your project's Android Gradle Plugin and the Android SDK. You can install the SDK with [Android SDK command-line tools](https://developer.android.com/tools). Android Studio remains useful for interactive Compose Preview, visual design, and profilers; this extension can render a single preview on a device.
+No. For this build, install, run, Logcat, and debug workflow, you need a JDK supported by your project's Android Gradle Plugin and the Android SDK. You can install the SDK with [Android SDK command-line tools](https://developer.android.com/tools). Android Studio remains useful for interactive Compose Preview, visual design, and profilers; this extension renders previews as images in a tab, or one preview on a device.
 
 ### Does the Android emulator run inside VS Code?
 
-No. The extension starts and targets a standard Android Virtual Device through the Android SDK. If the selected emulator is stopped, it can boot while Gradle builds your app.
+Its screen can. The extension starts a standard Android Virtual Device through the Android SDK, and **Android: Open Device Screen** shows and controls it in an editor tab. If the selected emulator is stopped, it can boot while Gradle builds your app.
 
 ### Why does my build behave differently from Android Studio or the terminal?
 
@@ -97,15 +110,16 @@ For reproducible problems, [open a GitHub issue](https://github.com/AndroidGradl
 
 ## Release notes
 
+### 1.5.0 - 2026-12-29
+
+- **Debug** from the arrow beside Run builds, installs and starts the app with the debugger attached, so breakpoints in `onCreate` are hit.
+- **Android: Open Device Screen** shows and controls a phone or emulator in an editor tab. Buttons in the panel take screenshots, record the screen, open deep links, and stop, clear or uninstall the app.
+- **Show preview** opens every Compose preview of a file in a grid, light and dark, without a device.
+- Pair a phone by scanning a QR code, or create a virtual device from the device picker.
+- Fixed an empty Call Stack and Variables when the app stops early, and a freeze in the Agent Context Bundle.
+
 ### 1.4.1 - 2026-12-29
 
 - The extension is now listed as **Android Gradle Tools**. Only the name changed: your settings, commands and saved data stay as they are.
-
-### 1.4.0 - 2026-11-20
-
-- Fixed **release signing**: the generated block no longer breaks the build script, and all three ways of keeping the passwords now sign.
-- Fixed **flavored projects and modules**: Build Variants lists real variants, the variant follows the module you pick, and `defaultGradleModule` works.
-- Fixed the **debugger** (breakpoints in lambdas and top-level functions, object fields in Variables) and **Logcat** (crashes right after launch stay in the package filter).
-- Fixed Gradle on **Windows** paths with spaces, Settings fields that reset while typing, and more than fifty smaller bugs. See the changelog for the full list.
 
 [Full changelog](CHANGELOG.md)

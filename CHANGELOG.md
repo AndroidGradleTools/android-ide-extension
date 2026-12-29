@@ -4,6 +4,24 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Newest first.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-29
+
+Debugging, devices and Compose previews without leaving VS Code.
+
+- **Debug in one click.** Run is now a split button. Its arrow offers **Run**, **Debug** and **Attach Debugger to Process…**, and the button keeps the last one you chose. Debug (also **Android: Debug App**, ⌃D or Shift+F9 with the Android Studio keymap) builds, installs and starts the app waiting for the debugger, then attaches, so breakpoints in `onCreate` are hit. Stop ends the app, Detach leaves it running. A variant that can't be debugged is refused with a link to change it.
+- **Device screen.** **Android: Open Device Screen** shows a phone or emulator in a tab beside your code. Click, drag, scroll, type and paste, or use the side buttons for power, volume, rotate, Back, Home and Recent apps. Uses the bundled scrcpy 3.3.4 server (Apache-2.0).
+- **Compose Preview without a device.** **Show preview** above a `@Preview` opens a grid with every preview of the file, light and dark next to each other, rendered by Google's Android CLI. Library modules and multipreview annotations work. It renders again when you save (`android-ide-extension.composePreviewRenderOnSave`), and clicking a preview goes to its code. **Preview on device** is still there.
+- **Device actions.** A row of buttons under the device takes a screenshot, records the screen, opens a deep link, force stops the app, clears its data or uninstalls it. Clearing and uninstalling ask first. Files go to `screenshots` in the project (`android-ide-extension.captureFolder`).
+- **Pair by QR code.** The Wi-Fi page shows a QR code to scan from the phone's Wireless debugging screen, then connects and selects the phone. You can also type the address and pairing code instead of copying commands to a terminal; where network discovery is blocked, the page asks for the port it can't find. You can also connect again to phones paired before.
+- **Create a virtual device.** The device picker has **Create Virtual Device…** for phones, tablets, foldables and desktops, through Google's Android CLI. A project with no device and no emulator shows a card that offers both ways to get one.
+- **Call Stack and Variables no longer stay empty.** When the app stopped with fewer than 20 calls on the stack, for example in `onCreate`, the debugger showed no frames and no variables.
+- **Breakpoints without a Kotlin extension.** VS Code refuses breakpoints in `.kt` files until some extension declares the Kotlin language, so this one now does. Highlighting and completion still come from a Kotlin extension.
+- **Kotlin tip.** Projects with Kotlin files and no Kotlin extension get a one-line tip that installs Kotlin by JetBrains. Dismiss it once and it stays away.
+- **AI skills copy reliably at startup.** Two panel refreshes could copy the bundled skills over each other and leave a skill incomplete.
+- **Agent Context Bundle no longer freezes.** Redacting secrets took minutes on a very long unbroken string in a captured screen or log, and blocked VS Code while it ran.
+- **What's New.** A new What's New page covers this release.
+- **Release metadata.** Bumped the package, lockfile, feature catalog, and README release notes to 1.5.0.
+
 ## [1.4.1] - 2026-12-29
 
 - **Shorter name.** The extension is now listed as **Android Gradle Tools**, without the list of features behind it. Its Output channels have shorter names too. The extension id, settings, commands and saved data stay the same.
