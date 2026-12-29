@@ -97,15 +97,15 @@ For reproducible problems, [open a GitHub issue](https://github.com/AndroidGradl
 
 ## Release notes
 
+### 1.4.1 - 2026-12-29
+
+- The extension is now listed as **Android Gradle Tools**. Only the name changed: your settings, commands and saved data stay as they are.
+
 ### 1.4.0 - 2026-11-20
 
 - Fixed **release signing**: the generated block no longer breaks the build script, and all three ways of keeping the passwords now sign.
 - Fixed **flavored projects and modules**: Build Variants lists real variants, the variant follows the module you pick, and `defaultGradleModule` works.
 - Fixed the **debugger** (breakpoints in lambdas and top-level functions, object fields in Variables) and **Logcat** (crashes right after launch stay in the package filter).
 - Fixed Gradle on **Windows** paths with spaces, Settings fields that reset while typing, and more than fifty smaller bugs. See the changelog for the full list.
-
-### 1.3.1 - 2026-11-20
-
-- Fixed **Build and Install** launching another flavor's app when that flavor had a newer APK. It now launches the variant Gradle just installed, and the APK cache copies that variant's APK. When the variant can't be told apart, Build output says why instead of launching a guess.
 
 [Full changelog](CHANGELOG.md)

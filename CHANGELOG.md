@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Newest first.
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-29
+
+- **Shorter name.** The extension is now listed as **Android Gradle Tools**, without the list of features behind it. Its Output channels have shorter names too. The extension id, settings, commands and saved data stay the same.
+- **Release metadata.** Bumped the package, lockfile, feature catalog, and README release notes to 1.4.1.
+
 ## [1.4.0] - 2026-11-20
 
 A reliability release that fixes every finding of a whole-codebase audit of 1.3.1.
