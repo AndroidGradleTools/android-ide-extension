@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Newest first.
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-30
+
+- **Device screen.** Open it from the row of device buttons in the Android panel, next to Take Screenshot and Record Screen.
+- **README.** Short recordings now show the main features: Run, Logcat, the iOS check for Kotlin Multiplatform, AI agents, and Compose Preview. Details moved below the feature tour.
+- **Release metadata.** Bumped the package, lockfile, feature catalog, and README release notes to 1.6.2.
+
 ## [1.6.1] - 2026-12-30
 
 - **README.** It no longer calls the extension open source. The extension is free and MIT-licensed, and its GitHub repository holds the documentation and the issue tracker, not the source code.
