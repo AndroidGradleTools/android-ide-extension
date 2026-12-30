@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Newest first.
 
 ## [Unreleased]
 
+## [1.6.3] - 2026-12-30
+
+- **README.** Shorter text, and recordings that fill the frame with round corners. The AI agent recording stays close to the chat while the agent reads the crash and fixes the code.
+- **Release metadata.** Bumped the package, lockfile, feature catalog, and README release notes to 1.6.3.
+
 ## [1.6.2] - 2026-12-30
 
 - **Device screen.** Open it from the row of device buttons in the Android panel, next to Take Screenshot and Record Screen.

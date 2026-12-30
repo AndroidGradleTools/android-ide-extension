@@ -1,156 +1,149 @@
 # Android Gradle Tools for VS Code
 
-**Build, run, and debug Android apps in VS Code. No Android Studio required.** Open your Gradle project, pick a device, and press **Run**.
+Build, run, and debug Android apps in Visual Studio Code and compatible editors, without Android Studio.
 
-[**Install from the Visual Studio Marketplace**](https://marketplace.visualstudio.com/items?itemName=AndroidGradleTools.android-ide-extension) · [Get started](#get-running-in-three-steps) · [GitHub](https://github.com/AndroidGradleTools/android-ide-extension) · [Changelog](CHANGELOG.md)
+![Changing a color in Kotlin code and running the app on a phone](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/run.webp)
 
-![A color is changed in Kotlin code, Run is pressed, and the notes app on the phone beside the code turns green](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/run.webp)
+## Features
 
-*Recorded with small sample apps and Gradle already warm. Your first build takes longer.*
+### Build and run
 
-## Build and run Android apps in VS Code
+Choose a module, build variant, and device, then click **Run**. The extension builds with your project's Gradle Wrapper, installs the app, and launches it. If the emulator is off, it starts during the build.
 
-**One button from code to phone.** Choose a module, variant, and device in the Android panel, then press **Run**. The extension builds with your project's own Gradle Wrapper, installs through ADB, and launches the app. If the selected emulator is off, it starts while Gradle builds.
+The recordings on this page use small sample apps with Gradle already running. Your first build takes longer.
 
-Works with `build.gradle` and `build.gradle.kts`, product flavors, and several Gradle projects in one window.
+### Logcat
 
-## Logcat and ADB in VS Code
+See the log of your app only, and filter it by level, tag, text, or regular expression. Click a stack trace line to open the code. Type `-OkHttp` to hide a noisy tag, and save the filters you use often. Logcat also works without a Gradle project.
 
-**From crash to the line that caused it.** See only your app's logs, then click `NoteStore.kt:24` in the stack trace to open that line.
+![Opening the Kotlin line of a crash from Logcat](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/logcat.webp)
 
-![The notes app crashes, Logcat shows the exception, and a click on the stack trace opens the Kotlin line](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/logcat.webp)
+### Kotlin Multiplatform: know when shared code breaks iOS
 
-Filter by package, level, tag, text, or regular expression, hide noisy tags with `-OkHttp`, save filters, and export what you see. **Android: Logcat** also works without a Gradle project.
+After each successful build, the shared code is also compiled for iOS in the background. The result appears below **Run**, and **Show** opens the first error. No Simulator is needed.
 
-## Kotlin Multiplatform: know when shared code breaks iOS
+![Finding and fixing an iOS compile error after running on Android](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/kotlin-multiplatform.webp)
 
-**Run on Android, and find out about iOS too.** After a successful **Run** or **Build**, the shared Kotlin code is also compiled for iOS in the background. One line under the Run button shows both results, and **Show** opens the first error.
+### AI agents
 
-![Android passes and iOS fails with one error, Show opens the line, and after the fix both platforms pass](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/kotlin-multiplatform.webp)
+Claude Code, Codex, and Cursor can check the code, run the app, and read Logcat through a local MCP server. They use the project and device selected in the panel. See [AI agent setup](#ai-agent-setup).
 
-It needs no Simulator, starts after your app has launched, and gives way when you run something else. It checks that the shared code compiles; it does not run iOS apps or compile Swift code.
+![An AI agent fixing a crash and running the app](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/ai-agent.webp)
 
-The first iOS compile, and the first one after a Kotlin update, downloads the Kotlin/Native compiler, about 1.6 GB on disk, so it waits until you choose **Check**. Turn the check off in the panel's ⋮ menu or with `android-ide-extension.checkIosAfterBuild`. On Windows and Linux, Gradle skips iOS targets that use C interop or CocoaPods, and the line says so.
+The chat window in this recording is a mock-up. The tool results are real.
 
-## Let your AI agent build, run, and read Logcat
+### Compose Preview without a device
 
-**Your agent uses the same project and device as you.** Connect Claude Code, Codex, or Cursor. It can read the crash, fix the code, check that it compiles, and run the app on the device you selected.
+Open every `@Preview` in a file next to the code. Light and dark previews appear side by side, and clicking one goes to its code. They render again when you save. Requires Google's free [Android CLI](https://developer.android.com/tools/agents/android-cli), which the extension can set up.
 
-![An AI agent reads the crash from Logcat, edits the Kotlin file, checks the build, and runs the fixed app](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/ai-agent.webp)
+![Previews rendering again after a change](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/compose-preview.webp)
 
-*The chat window is a simplified mock-up. The tool results, the VS Code window, and the app are real.*
+### Debug Kotlin and Java apps
 
-Run **Android: Connect AI Agent (MCP)…** to start the local server and copy the configuration. It is off by default, and running apps from an agent needs your permission. [Tools and settings](#ai-agent-tools-and-settings)
+Set breakpoints, step through code, and inspect variables. Start the app with **Debug** to stop at breakpoints as early as `onCreate`, or attach to a running process. No other debugger extension is needed. Native C/C++ code is not supported.
 
-## Compose Preview without a device
+![The app paused at a breakpoint](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/debug.webp)
 
-**Every `@Preview` in the file, beside your code.** Click **Show preview** above a `@Preview` function to see them all in a grid, light and dark together. Save the file and they render again.
+### See and control the device
 
-![A corner radius and a color are changed in a composable, and four light and dark previews render again after saving](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/compose-preview.webp)
+Use your phone or emulator in an editor tab, with mouse and keyboard. Nothing stays installed on the device. Powered by the bundled [scrcpy](https://github.com/Genymobile/scrcpy) server (Apache-2.0).
 
-Library modules and multipreview annotations work, and a click on a preview goes to its code. This needs Google's free [Android CLI](https://developer.android.com/tools/agents/android-cli); the extension offers to set it up the first time. Rendering builds the module with Gradle, so the first preview takes longer than the next ones.
+### Also included
 
-## Debug Kotlin and Java apps
+* Product flavors and several Gradle projects in one window
+* Wi-Fi pairing with a QR code, and remote ADB relay
+* Virtual device creation
+* Screenshots, screen recording, and deep links
+* Force stop, clear data, and uninstall
+* APK history with reinstall
+* Release signing setup
 
-**Breakpoints, stepping, and variables, with no extra debugger extension.** Open the arrow beside **Run** and choose **Debug**. The app starts waiting for the debugger, so breakpoints in `onCreate` are hit too.
+## Quick Start
 
-![The app is paused on a breakpoint in a Kotlin file, with local variables on the left and the phone on the right](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/debug.webp)
+1. Install the extension from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=AndroidGradleTools.android-ide-extension).
+2. Open an Android project that has a Gradle Wrapper.
+3. Select the Android icon in the activity bar and wait for the first sync.
+4. Choose a module, variant, and device, then click **Run**.
 
-Choose **Attach Debugger to Process…** to debug an app that is already running. The debugger does not cover native C/C++ code.
+**Important:** The extension uses its own Gradle home, so the first build may download dependencies again. If your build needs proxy settings, credentials, or init scripts from `~/.gradle`, turn off `android-ide-extension.gradleIsolateUserHome` before the first sync.
 
-## See and control the device
+If something doesn't work, run **Android: Run Diagnostics**. To cancel a build, run **Android: Stop Gradle Task**.
 
-**Your phone or emulator in an editor tab.** Click, drag, scroll, type, and paste into it, or use the side buttons for power, volume, rotate, Back, Home, and Recent apps. Open it with **Android: Open Device Screen**. It uses the [scrcpy](https://github.com/Genymobile/scrcpy) server, included under the Apache-2.0 license, and leaves nothing installed on the device.
+## Requirements
 
-## More in the box
+* Visual Studio Code 1.85 or later
+* Android SDK, and a JDK supported by your project's Android Gradle Plugin
+* An Android device or emulator
+* A Kotlin language extension for completion and highlighting, which this extension does not provide
 
-- **Wireless debugging.** Pair a phone over Wi-Fi with a QR code or a pairing code, or connect through a remote ADB relay.
-- **Virtual devices.** Create one from the device picker when you have no phone at hand.
-- **Device actions.** Take a screenshot, record the screen, open a deep link, force stop the app, clear its data, or uninstall it. Captures go to `screenshots` in the project; change that with `android-ide-extension.captureFolder`.
-- **Clear build results.** See the duration, the APK path, and the reasons a build failed, with the full Gradle output one click away. **Android: Stop Gradle Task** cancels a running task.
-- **APK history.** Reinstall an earlier build or reveal its file.
-- **Release signing.** Pick or generate a keystore, and review the Gradle file change before it is applied. Terminal and CI builds need their own credentials.
+## Configuration
 
-## Get running in three steps
+Most setup happens from the Android panel gear: SDK path, Gradle JDK, build settings, and an optional Android Studio `keymap`. Some useful settings:
 
-**Before the first sync:** The extension uses a separate Gradle home by default. The first build may download dependencies again, and Gradle will not read settings in your usual `~/.gradle`, including proxy settings, private repository credentials, and init scripts. If your build needs them, turn off `android-ide-extension.gradleIsolateUserHome` in VS Code Settings before opening the Android panel. [Details](#why-does-my-build-behave-differently-from-android-studio-or-the-terminal)
+* `android-ide-extension.gradleUserHome` to use a specific Gradle home
+* `android-ide-extension.checkIosAfterBuild` to turn the iOS check on or off
+* `android-ide-extension.terminalGradleEnv` to choose which JDK and Gradle home new terminals use
+* `android-ide-extension.captureFolder` to change where screenshots and recordings are saved
 
-1. **Open your project.** Any existing Android Gradle project that includes `gradlew` or `gradlew.bat`. Have the Android SDK and a JDK supported by your project's Android Gradle Plugin installed.
-2. **Open the Android panel.** Select the Android icon in the activity bar. The first sync finds your modules and build variants. Choose a module, a variant, and a connected device or Android Virtual Device (AVD).
-3. **Press Run.** The app builds, installs, and launches. **Build output** has the Gradle results, and **Logcat** has the device logs.
+## AI agent setup
 
-If setup fails, run **Android: Run Diagnostics** from the Command Palette to check the Gradle project, JDK, SDK, ADB, device, and variant. Set the SDK path or Gradle JDK from the Android panel settings when automatic detection misses them.
+Run **Android: Connect AI Agent (MCP)…** and paste the configuration into your agent. The server is off by default, listens on `127.0.0.1` only, and requires a token.
 
-## Requirements and scope
+* `android_state`: the selected project and device, and the last build result
+* `android_check`: compile the changed modules and list the errors, for iOS too in Kotlin Multiplatform projects
+* `android_run`: build, install, and launch the app
+* `android_preview`: render a Compose preview on the device
+* `android_logcat`: the app's log since its last launch, crashes first
 
-- **VS Code 1.85+** and an existing Android Gradle project with its Gradle Wrapper.
-- **Android SDK with ADB** and a JDK compatible with the project's Android Gradle Plugin.
-- **A deployment target:** a connected Android device or an AVD with the Android Emulator SDK package.
-- **Kotlin editing comes from another extension.** This one does not provide highlighting or completion, so install a Kotlin language extension beside it.
+`android_run` and `android_preview` also need `android-ide-extension.agentMcpAllowDeviceActions`.
 
-The extension runs on the local or Remote-SSH workspace host, where Gradle, the SDK, and ADB need to be available. With Remote-SSH, ADB runs on the remote host, so a USB device attached only to your laptop is not visible there; use wireless ADB or a configured relay to connect the device remotely. Device selection, Logcat, wireless ADB, system logs, and settings also work when no Gradle project is open.
+## FAQ
 
-Open the Command Palette and type **Android:** for extension commands. Most setup happens from the Android panel gear: set the SDK path, Gradle JDK, build settings, and optional Android Studio `keymap`.
+### Does it replace Android Studio?
 
-## AI agent tools and settings
-
-The MCP server listens on `127.0.0.1` only. **Android: Connect AI Agent (MCP)…** gives you ready-to-paste configuration for Claude Code, Codex, or Cursor; VS Code discovers the server automatically when its MCP API is available. Agents work on the Gradle root, module, variant, and device you selected in the panel:
-
-| Tool | What it does |
-|---|---|
-| `android_state` | Reports your selection and the last build result. |
-| `android_check` | Compiles only the modules with changed files and returns errors as `file:line:column` instead of the full Gradle log. Kotlin Multiplatform modules are compiled for Android and iOS, with a result for each. |
-| `android_run` | Builds, installs, and launches on the selected device. |
-| `android_preview` | Renders a Compose preview on the selected device. |
-| `android_logcat` | Returns the app's logs since its last launch, crashes first. |
-
-`android_run` and `android_preview` need `android-ide-extension.agentMcpAllowDeviceActions`. Agent builds wait in the same queue as panel builds, so they never collide on Gradle locks, and they add to **Build output** without replacing your last build's errors. Requests need a bearer token kept in VS Code SecretStorage; rotate it with **Android: Rotate Agent MCP Token**. These settings can only be changed in user settings, not by a workspace.
-
-The AI Toolchain page can also link bundled Android troubleshooting skills into detected folders for Codex, Claude, Copilot, Gemini, or Cursor, and collect build errors, diagnostics, and Logcat in a local Agent Context Bundle. None of this is required to build, run, or debug an app.
-
-## Compose Preview on a device
-
-Click **Preview on device** above a `@Preview` function, or run **Android: Run Compose Preview on Device**. The extension installs the debug variant of the app module on the selected device, opens the preview with `PreviewActivity`, and shows a screenshot beside the editor. The app module needs `debugImplementation("androidx.compose.ui:ui-tooling")`; **Android: Run Diagnostics** checks for it.
-
-Previews in library modules and test source sets, and multipreview annotations declared in another file, are not supported here yet. `@Preview` arguments such as `device`, `uiMode`, and `locale` are not applied; the preview uses the device's settings.
-
-## Common questions
-
-### Can I build a Kotlin Android app in VS Code?
-
-Yes. Open an existing Android Gradle project, including one using `build.gradle.kts`. The extension runs its Gradle Wrapper, installs the app through ADB, shows Logcat, and can start the app under the debugger. Install a separate Kotlin language extension for editing features.
-
-### Do I need Android Studio?
-
-No. For this build, install, run, Logcat, and debug workflow, you need a JDK supported by your project's Android Gradle Plugin and the Android SDK. You can install the SDK with [Android SDK command-line tools](https://developer.android.com/tools). Android Studio remains useful for interactive Compose Preview, visual design, and profilers; this extension renders previews as images in a tab, or one preview on a device.
-
-### Does the Android emulator run inside VS Code?
-
-Its screen can. The extension starts a standard Android Virtual Device through the Android SDK, and **Android: Open Device Screen** shows and controls it in an editor tab. If the selected emulator is stopped, it can boot while Gradle builds your app.
+It covers building, running, debugging, and Logcat. Android Studio remains the better choice for profilers, visual design tools, and interactive previews.
 
 ### Why does my build behave differently from Android Studio or the terminal?
 
-By default, a separate `GRADLE_USER_HOME` keeps the extension's daemons and caches apart. The first build may download Gradle and dependencies again. Gradle also will not read your usual `~/.gradle/gradle.properties` or `~/.gradle/init.d` from that separate home. Turn off `android-ide-extension.gradleIsolateUserHome` to use your normal Gradle home, or set `android-ide-extension.gradleUserHome` to a specific directory. If the first sync failed, change the setting and select **Retry**.
+The extension keeps its Gradle daemons and caches in a separate Gradle home and does not read `~/.gradle/gradle.properties` or `~/.gradle/init.d`. Turn off `android-ide-extension.gradleIsolateUserHome` to use your usual one, then select **Retry**.
 
-New integrated terminals in an Android workspace get the extension's JDK (`JAVA_HOME` and its `PATH` entry), so `./gradlew` there uses the same JDK as the panel but still reads your usual `~/.gradle`. Set `android-ide-extension.terminalGradleEnv` to `off` to leave terminals alone. If you set it to `javaHomeAndUserHome`, terminal builds use the extension's Gradle home instead and share its daemons; idle auto-stop skips daemons that are still building.
+New terminals use the extension's JDK but your usual Gradle home. Set `android-ide-extension.terminalGradleEnv` to `off` to leave terminals unchanged.
 
-## Privacy and support
+### Can it run iOS apps?
 
-Android Gradle Tools is an independent, free extension under the [MIT license](LICENSE).
+No. It only checks that shared Kotlin code compiles for iOS, and it does not compile Swift. The first check downloads the Kotlin/Native compiler, about 1.6 GB on disk, and waits until you choose **Check**. On Windows and Linux, Gradle skips iOS targets that use C interop or CocoaPods.
 
-Agent Context Bundles stay in the extension's local global storage; the extension does not upload them. The agent MCP server listens only on `127.0.0.1`, rejects requests without its token or from web pages, and sends nothing off the machine; what an agent does with tool results is up to that agent. A bundle can contain app text, screenshots, paths, package IDs, device serials, or stack traces, so review it before sharing. If an error offers **Report**, choosing it opens `https://androidgradletools.org` with a sanitized error payload in the URL. The site receives that URL when opened; a crash report is submitted only after you press **Submit**. Disable this flow with `android-ide-extension.crashReportEnabled` if preferred.
+### Can I preview a composable on a device?
 
-For reproducible problems, [open a GitHub issue](https://github.com/AndroidGradleTools/android-ide-extension/issues). If it helps your workflow, you can leave an honest [Marketplace review](https://marketplace.visualstudio.com/items?itemName=AndroidGradleTools.android-ide-extension).
+Yes. Click **Preview on device** above a `@Preview` function. The app module needs `debugImplementation("androidx.compose.ui:ui-tooling")`. Library modules and `@Preview` arguments such as `uiMode` are not supported there.
+
+### Does it work over Remote-SSH?
+
+Yes. Gradle, the SDK, and ADB run on the remote host, so a phone connected to your laptop by USB is not visible. Connect it over Wi-Fi or through an ADB relay.
+
+## Privacy
+
+The extension uploads nothing on its own. If an error offers **Report**, choosing it opens `https://androidgradletools.org` with a sanitized error payload in the URL. The site receives that URL when it opens, and a crash report is submitted only after you press **Submit**. Turn this off with `android-ide-extension.crashReportEnabled`.
+
+Agent Context Bundles stay on your computer. They can contain app text, screenshots, paths, and device serials, so review them before sharing. Tool results from the MCP server go only to the agent you connect.
+
+## Feedback
+
+Report problems in [GitHub issues](https://github.com/AndroidGradleTools/android-ide-extension/issues). If the extension helps you, consider leaving a [review](https://marketplace.visualstudio.com/items?itemName=AndroidGradleTools.android-ide-extension&ssr=false#review-details).
 
 ## Release notes
+
+### 1.6.3 - 2026-12-30
+
+- Only the README changed. It is shorter, and its recordings are larger and easier to read.
 
 ### 1.6.2 - 2026-12-30
 
 - Open the device screen from the row of device buttons in the Android panel.
 - This README shows the main features in short recordings.
 
-### 1.6.1 - 2026-12-30
-
-- Only the README changed. It no longer calls the extension open source: the extension is free, and its GitHub repository holds the documentation and the issue tracker.
-
 [Full changelog](CHANGELOG.md)
+
+## License
+
+Free to use under the [MIT license](LICENSE).
