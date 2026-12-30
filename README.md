@@ -2,9 +2,9 @@
 
 **Build, run, and debug Android apps in VS Code. No Android Studio required.** Open an existing Android Gradle project, choose a module, variant, and device, then press **Run**. The extension builds with your project's Gradle Wrapper, installs through ADB, and launches the app. Or press **Debug** to start it with the built-in JDWP debugger attached. Filter Logcat, jump from stack traces to source, see and control the device in a tab beside your code, and render Compose previews without a device.
 
-Works with both `build.gradle` and `build.gradle.kts`. This extension does not provide Kotlin editing; install a Kotlin language extension for highlighting and completion. Android Gradle Tools is an independent, open-source project under the [MIT license](LICENSE).
+Works with both `build.gradle` and `build.gradle.kts`. This extension does not provide Kotlin editing; install a Kotlin language extension for highlighting and completion. Android Gradle Tools is an independent, free extension under the [MIT license](LICENSE).
 
-[**Install from the Visual Studio Marketplace**](https://marketplace.visualstudio.com/items?itemName=AndroidGradleTools.android-ide-extension) · [Source code](https://github.com/AndroidGradleTools/android-ide-extension) · [Changelog](CHANGELOG.md)
+[**Install from the Visual Studio Marketplace**](https://marketplace.visualstudio.com/items?itemName=AndroidGradleTools.android-ide-extension) · [GitHub](https://github.com/AndroidGradleTools/android-ide-extension) · [Changelog](CHANGELOG.md)
 
 ![Android Gradle Tools in VS Code: an Android run panel beside Logcat and Gradle output](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/overview.webp)
 
@@ -116,18 +116,14 @@ For reproducible problems, [open a GitHub issue](https://github.com/AndroidGradl
 
 ## Release notes
 
+### 1.6.1 - 2026-12-30
+
+- Only the README changed. It no longer calls the extension open source: the extension is free, and its GitHub repository holds the documentation and the issue tracker.
+
 ### 1.6.0 - 2026-12-29
 
 - In Kotlin Multiplatform projects with iOS targets, one line under **Run** tells you whether the shared code still builds for iOS, and **Show** opens the first error.
 - `android_check` compiles Kotlin Multiplatform modules for Android and iOS, and says `incomplete` instead of `ok` when it could not compile everything that changed.
 - Fixed **Build** on Kotlin Multiplatform library modules, entries in Build Variants that are not variants, and repository filters in the module picker.
-
-### 1.5.0 - 2026-12-29
-
-- **Debug** from the arrow beside Run builds, installs and starts the app with the debugger attached, so breakpoints in `onCreate` are hit.
-- **Android: Open Device Screen** shows and controls a phone or emulator in an editor tab. Buttons in the panel take screenshots, record the screen, open deep links, and stop, clear or uninstall the app.
-- **Show preview** opens every Compose preview of a file in a grid, light and dark, without a device.
-- Pair a phone by scanning a QR code, or create a virtual device from the device picker.
-- Fixed an empty Call Stack and Variables when the app stops early, and a freeze in the Agent Context Bundle.
 
 [Full changelog](CHANGELOG.md)

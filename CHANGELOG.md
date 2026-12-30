@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Newest first.
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-30
+
+- **README.** It no longer calls the extension open source. The extension is free and MIT-licensed, and its GitHub repository holds the documentation and the issue tracker, not the source code.
+- **Release metadata.** Bumped the package, lockfile, feature catalog, and README release notes to 1.6.1.
+
 ## [1.6.0] - 2026-12-29
 
 Know right after Run whether shared Kotlin code still builds for iOS.
