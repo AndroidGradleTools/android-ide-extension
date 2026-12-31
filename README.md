@@ -44,6 +44,12 @@ Set breakpoints, step through code, and inspect variables. Start the app with **
 
 ![The app paused at a breakpoint](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/debug.webp)
 
+### Run on a simulator (experimental)
+
+Open the app in a window on your computer, without an emulator. The arrow next to **Run** offers a phone, or a phone, a foldable, and a tablet at once. When the app crashes, you get the reason and the log.
+
+It uses APK Sim from Google's Android CLI, needs a Mac with Apple silicon or x86_64 Linux, and asks before it downloads about 280 MB. Google Play services, the camera, and permission dialogs don't work in it.
+
 ### See and control the device
 
 Use your phone or emulator in an editor tab, with mouse and keyboard. Nothing stays installed on the device. Powered by the bundled [scrcpy](https://github.com/Genymobile/scrcpy) server (Apache-2.0).
@@ -73,7 +79,7 @@ If something doesn't work, run **Android: Run Diagnostics**. To cancel a build, 
 
 * Visual Studio Code 1.85 or later
 * Android SDK, and a JDK supported by your project's Android Gradle Plugin
-* An Android device or emulator
+* An Android device or emulator, unless you use the simulator
 * A Kotlin language extension for completion and highlighting, which this extension does not provide
 
 ## Configuration
@@ -133,14 +139,15 @@ Report problems in [GitHub issues](https://github.com/AndroidGradleTools/android
 
 ## Release notes
 
+### 1.7.0 - 2026-12-31
+
+- **Run on Simulator** (experimental) opens your app in a window on your computer, on a phone or on a phone, a foldable, and a tablet at once. No emulator is needed.
+- Projects without a module named `app`, such as Kotlin Multiplatform projects with `androidApp`, start with their own app module. Build and Run failed there before.
+- Fixed a lost module list after a failed Sync, and a build variant that changed together with another setting.
+
 ### 1.6.3 - 2026-12-30
 
 - Only the README changed. It is shorter, and its recordings are larger and easier to read.
-
-### 1.6.2 - 2026-12-30
-
-- Open the device screen from the row of device buttons in the Android panel.
-- This README shows the main features in short recordings.
 
 [Full changelog](CHANGELOG.md)
 

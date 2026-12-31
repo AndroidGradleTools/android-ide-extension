@@ -4,6 +4,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Newest first.
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-31
+
+Run your app without an emulator.
+
+- **Run on Simulator (experimental).** Open your app in a window on your computer, without an emulator. The arrow next to **Run** offers a phone, or a phone, a foldable and a tablet at once, to check every layout in one go. It uses APK Sim, a part of Google's Android CLI that is still an experiment, and asks before the first download (about 280 MB). When the app crashes or stops responding you get the reason and its log. It needs a Mac with Apple silicon or x86_64 Linux. Google Play services, the camera and permission dialogs don't work in it, so keep an emulator or a phone for those.
+- **Projects without a module named `app`.** The extension picked `app` until you chose a module yourself, even in projects that don't have one, such as Kotlin Multiplatform projects with `androidApp` or `composeApp`. Build and Run then failed, or installed the app without opening it. It now starts with the project's own app module.
+- **Modules and variants.** When Gradle can't list the modules during a Sync, the ones it found before stay as long as `settings.gradle` is the same, instead of a shorter list. Changing another setting no longer replaces the build variant of a module that is missing from the current branch. Edits of `settings.gradle` show up in the panel right away, and `include(":$name")` no longer appears as a module.
+- **What's New.** The What's New page covers this release and keeps the features of 1.5 and 1.6.
+- **Release metadata.** Bumped the package, lockfile, feature catalog, and README release notes to 1.7.0.
+
 ## [1.6.3] - 2026-12-30
 
 - **README.** Shorter text, and recordings that fill the frame with round corners. The AI agent recording stays close to the chat while the agent reads the crash and fixes the code.
