@@ -66,6 +66,13 @@ Use your phone or emulator in an editor tab, with mouse and keyboard. Nothing st
 * APK history with reinstall
 * Release signing setup
 
+## Guides
+
+* [Run an Android app without an emulator](https://androidgradletools.org/run-android-app-without-emulator/)
+* [Logcat in VS Code](https://androidgradletools.org/logcat-in-vs-code/)
+* [Jetpack Compose Preview in VS Code](https://androidgradletools.org/compose-preview-in-vs-code/)
+* [Android MCP server for Claude Code, Codex, and Cursor](https://androidgradletools.org/android-mcp-server/)
+
 ## Quick Start
 
 1. Install the extension from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=AndroidGradleTools.android-ide-extension).
