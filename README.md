@@ -1,6 +1,6 @@
 # Android Gradle Tools for VS Code
 
-Build, run, and debug Android apps in Visual Studio Code and compatible editors, without Android Studio.
+Build, run, and debug Android apps in Visual Studio Code and compatible editors, without Android Studio. Run them on a phone, on an emulator, or in simulator windows for phone, foldable, and tablet sizes, with Logcat next to your code. Preview Compose screens without a device, find shared Kotlin code that breaks iOS, and let Claude Code, Codex, or Cursor run the app and read its log.
 
 ![Changing a color in Kotlin code and running the app on a phone](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/run.webp)
 
@@ -11,6 +11,14 @@ Build, run, and debug Android apps in Visual Studio Code and compatible editors,
 Choose a module, build variant, and device, then click **Run**. The extension builds with your project's Gradle Wrapper, installs the app, and launches it. If the emulator is off, it starts during the build.
 
 The recordings on this page use small sample apps with Gradle already running. Your first build takes longer.
+
+### Run on a simulator (experimental)
+
+Open the app in a window on your computer, without an emulator. The arrow next to **Run** offers a phone, or a phone, a foldable, and a tablet at once. The windows open on top of each other, so move them apart to compare layouts. When the app crashes, you get the reason and the log.
+
+![The same app in phone, foldable, and tablet windows](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/simulator.webp)
+
+It uses APK Sim from Google's free [Android CLI](https://developer.android.com/tools/agents/android-cli), needs a Mac with Apple silicon or x86_64 Linux, and asks before it downloads about 280 MB. Google Play services, the camera, and permission dialogs don't work in it.
 
 ### Logcat
 
@@ -34,7 +42,7 @@ The chat window in this recording is a mock-up. The tool results are real.
 
 ### Compose Preview without a device
 
-Open every `@Preview` in a file next to the code. Light and dark previews appear side by side, and clicking one goes to its code. They render again when you save. Requires Google's free [Android CLI](https://developer.android.com/tools/agents/android-cli), which the extension can set up.
+Open every `@Preview` in a file next to the code. Light and dark previews appear side by side, and clicking one goes to its code. They render again when you save. Requires Google's Android CLI, which the extension can set up.
 
 ![Previews rendering again after a change](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/compose-preview.webp)
 
@@ -43,12 +51,6 @@ Open every `@Preview` in a file next to the code. Light and dark previews appear
 Set breakpoints, step through code, and inspect variables. Start the app with **Debug** to stop at breakpoints as early as `onCreate`, or attach to a running process. No other debugger extension is needed. Native C/C++ code is not supported.
 
 ![The app paused at a breakpoint](https://raw.githubusercontent.com/AndroidGradleTools/android-ide-extension/main/media/screenshots/debug.webp)
-
-### Run on a simulator (experimental)
-
-Open the app in a window on your computer, without an emulator. The arrow next to **Run** offers a phone, or a phone, a foldable, and a tablet at once. When the app crashes, you get the reason and the log.
-
-It uses APK Sim from Google's Android CLI, needs a Mac with Apple silicon or x86_64 Linux, and asks before it downloads about 280 MB. Google Play services, the camera, and permission dialogs don't work in it.
 
 ### See and control the device
 
@@ -139,15 +141,15 @@ Report problems in [GitHub issues](https://github.com/AndroidGradleTools/android
 
 ## Release notes
 
+### 1.7.1 - 2026-12-31
+
+- Only this page changed. It now shows Run on Simulator in a recording and describes the main features at the top.
+
 ### 1.7.0 - 2026-12-31
 
 - **Run on Simulator** (experimental) opens your app in a window on your computer, on a phone or on a phone, a foldable, and a tablet at once. No emulator is needed.
 - Projects without a module named `app`, such as Kotlin Multiplatform projects with `androidApp`, start with their own app module. Build and Run failed there before.
 - Fixed a lost module list after a failed Sync, and a build variant that changed together with another setting.
-
-### 1.6.3 - 2026-12-30
-
-- Only the README changed. It is shorter, and its recordings are larger and easier to read.
 
 [Full changelog](CHANGELOG.md)
 

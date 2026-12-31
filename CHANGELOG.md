@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Newest first.
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-31
+
+- **README.** Run on Simulator moved up and has a recording of the phone, foldable and tablet windows. The introduction describes the main features.
+- **Marketplace categories.** The extension is now listed under Programming Languages and AI, next to Debuggers.
+- **Release metadata.** Bumped the package, lockfile, feature catalog, and README release notes to 1.7.1.
+
 ## [1.7.0] - 2026-12-31
 
 Run your app without an emulator.
